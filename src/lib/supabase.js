@@ -27,32 +27,58 @@ export async function uploadImage(file, folder = 'general') {
     reader.readAsDataURL(file)
   })
 
-  const response = await fetch('/api/upload', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ fileName, base64Data }),
-  })
+  try {
+    const response = await fetch('/api/upload', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fileName, base64Data, contentType: file.type }),
+    })
 
-  if (!response.ok) {
-    const err = await response.json()
-    throw new Error(err.error || 'Upload failed')
+    if (!response.ok) {
+      let apiError = 'Upload failed'
+      try {
+        const err = await response.json()
+        apiError = err.error || apiError
+      } catch {
+        if (response.status === 404) {
+          apiError = 'Upload API not found. Run with Vercel/functions or deploy API routes.'
+        }
+      }
+      throw new Error(apiError)
+    }
+
+    const data = await response.json()
+    return data.publicUrl
+  } catch (error) {
+    // Local dev fallback when /api route is unavailable.
+    const { error: fallbackError } = await supabase.storage
+      .from(BUCKET)
+      .upload(fileName, file, { upsert: true, contentType: file.type || 'application/octet-stream' })
+
+    if (fallbackError) {
+      throw new Error(error?.message || fallbackError.message || 'Upload failed')
+    }
+
+    const { data: urlData } = supabase.storage.from(BUCKET).getPublicUrl(fileName)
+    return urlData.publicUrl
   }
-
-  const data = await response.json()
-  return data.publicUrl
 }
 
 // Refactored Delete: Calls our secure Vercel backend function
 export async function deleteImage(url) {
   if (!url) return
-  const response = await fetch('/api/delete', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ url }),
-  })
-  
-  if (!response.ok) {
-    const err = await response.json()
-    console.error('Delete failed:', err.error)
+  try {
+    const response = await fetch('/api/delete', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url }),
+    })
+
+    if (!response.ok) {
+      const err = await response.json()
+      console.error('Delete failed:', err.error)
+    }
+  } catch {
+    // Ignore local API absence for now; delete is best-effort.
   }
 }

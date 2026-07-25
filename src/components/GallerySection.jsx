@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ZoomIn, Image } from 'lucide-react'
 import { useAuth } from '../lib/auth'
-import { supabaseAdmin } from '../lib/supabase'
+import { supabaseAdmin, deleteImage } from '../lib/supabase'
 import { SectionWrap, AdminBtns, AddBtn, Modal, Field, TextArea, ImageUpload, SaveBtn } from './UI'
 import toast from 'react-hot-toast'
 
@@ -35,11 +35,20 @@ export default function GallerySection({ data, onUpdate }) {
     setSaving(false)
   }
 
-  const del = async (id) => {
+  const del = async (item) => {
     if (!confirm('Delete photo?')) return
-    await supabaseAdmin.from('gallery').delete().eq('id', id)
-    onUpdate(data.filter(x => x.id !== id))
-    toast.success('Deleted')
+    try {
+      const { error } = await supabaseAdmin.from('gallery').delete().eq('id', item.id)
+      if (error) throw error
+
+      // Best-effort: also remove the file from storage bucket.
+      await deleteImage(item.image_url)
+
+      onUpdate(data.filter(x => x.id !== item.id))
+      toast.success('Deleted')
+    } catch (e) {
+      toast.error(e.message || 'Delete failed')
+    }
   }
 
   const filtered = filter === 'all' ? data : data.filter(x => x.category === filter)
@@ -78,8 +87,8 @@ export default function GallerySection({ data, onUpdate }) {
               <ZoomIn size={20} className="absolute top-3 right-3 text-white"/>
             </div>
             {isAdmin && (
-              <div className="absolute top-2 left-2 opacity-0 group-hover:opacity-100 transition" onClick={e => e.stopPropagation()}>
-                <AdminBtns onEdit={() => { setForm(item); setModal('edit') }} onDelete={() => del(item.id)}/>
+              <div className="absolute top-2 left-2 z-20 bg-black/50 backdrop-blur-sm border border-white/15 rounded-lg p-1" onClick={e => e.stopPropagation()}>
+                <AdminBtns onEdit={() => { setForm(item); setModal('edit') }} onDelete={() => del(item)}/>
               </div>
             )}
           </div>
