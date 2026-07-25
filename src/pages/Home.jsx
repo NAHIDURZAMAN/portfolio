@@ -43,6 +43,57 @@ export default function Home() {
     fetchAll()
   }, [])
 
+  useEffect(() => {
+    const iconUrl = state.hero?.profile_image_url
+    if (!iconUrl) return
+
+    let iconLink = document.querySelector("link[rel='icon']")
+    if (!iconLink) {
+      iconLink = document.createElement('link')
+      iconLink.setAttribute('rel', 'icon')
+      document.head.appendChild(iconLink)
+    }
+    let cancelled = false
+    const img = new Image()
+    img.crossOrigin = 'anonymous'
+    img.onload = () => {
+      if (cancelled) return
+      const size = 64
+      const canvas = document.createElement('canvas')
+      canvas.width = size
+      canvas.height = size
+      const ctx = canvas.getContext('2d')
+
+      if (!ctx) {
+        iconLink.setAttribute('href', iconUrl)
+        iconLink.setAttribute('type', 'image/png')
+        return
+      }
+
+      ctx.clearRect(0, 0, size, size)
+      ctx.beginPath()
+      ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2)
+      ctx.closePath()
+      ctx.clip()
+      ctx.drawImage(img, 0, 0, size, size)
+
+      iconLink.setAttribute('href', canvas.toDataURL('image/png'))
+      iconLink.setAttribute('type', 'image/png')
+    }
+
+    img.onerror = () => {
+      if (cancelled) return
+      iconLink.setAttribute('href', iconUrl)
+      iconLink.setAttribute('type', 'image/png')
+    }
+
+    img.src = iconUrl
+
+    return () => {
+      cancelled = true
+    }
+  }, [state.hero?.profile_image_url])
+
   if (loading) return (
     <div className="min-h-screen flex items-center justify-center">
       <div className="flex flex-col items-center gap-4">
