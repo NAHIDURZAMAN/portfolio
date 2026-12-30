@@ -1,32 +1,39 @@
-# Nahidur Zaman Tushar — Portfolio
+# Nahidur Zaman — Portfolio
 
-A clean, modern, and highly responsive developer portfolio website built with **React**, **Vite**, and **Tailwind CSS**, powered by **Supabase** for backend operations, data management, and authentication.
+React, Vite and Tailwind CSS. Content is built in; Supabase optionally adds editing at `/admin` and a contact inbox.
 
----
+## Run
 
-## 🚀 Features
-
-*   **Dynamic Data:** Project showcases, work experience, education, and skill metrics are directly fetched from a Supabase database.
-*   **Fully Responsive:** Designed using Tailwind CSS with a mobile-first approach.
-*   **Modern UI:** Features animations, icon integration using `lucide-react`, and elegant section transitions.
-*   **SQL Schema Ready:** Pre-configured database schema for hassle-free deployment.
-
----
-
-## 🛠️ Tech Stack
-
-*   **Frontend:** React 18 + Vite + Tailwind CSS
-*   **Icons:** Lucide React
-*   **Backend & Database:** Supabase (PostgreSQL)
-*   **Deployment:** Vercel
-
----
-
-## 💻 Local Setup & Installation
-
-To run this project locally, follow these steps:
-
-### 1. Clone the Repository
 ```bash
-git clone [https://github.com/NAHIDURZAMAN/portfolio.git](https://github.com/NAHIDURZAMAN/portfolio.git)
-cd portfolio
+npm install
+npm run dev
+npm run build
+```
+
+Without a `.env` the site works from the built-in content and the contact form opens the visitor's mail app.
+
+## Content
+
+| What | Where |
+| --- | --- |
+| Profile, experience, skills, education, awards | `src/content/site.js` |
+| Projects | `src/content/projects.js`, screenshots in `public/projects/` |
+
+After editing: `npm run cv` (CV PDF, preview image, sitemap; needs Google Chrome) and `npm run sql` (regenerates `supabase/migrate.sql`).
+
+Keep this repository free of employer system names, private addresses, phone numbers and credentials.
+
+## Supabase setup
+
+1. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (see `.env.example`). Never put the service role key in a `VITE_` variable.
+2. New project only: run `supabase/schema.sql`.
+3. Run `supabase/migrate.sql` in the SQL editor. It backs up existing rows to the `portfolio_backup` schema, locks writes to administrators and loads the content.
+4. Create your user under Authentication, then:
+   `INSERT INTO public.admins (user_id) SELECT id FROM auth.users WHERE email = 'you@example.com';`
+5. Turn off public sign-ups.
+
+Once the migration has run, the database is what the site shows: edit at `/admin`. Later content-file changes do not overwrite it.
+
+## Deploy
+
+Vercel, framework preset Vite. `vercel.json` provides the single-page rewrite and security headers. If the domain changes, update the URL in `index.html`, `public/robots.txt`, `src/hooks/useMeta.js` and `scripts/build-assets.mjs`.

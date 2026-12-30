@@ -1,0 +1,118 @@
+// Only personal, academic and volunteer projects are listed. Fields left empty
+// are not rendered, so a project never shows more than is known about it.
+const gh = 'https://github.com/NAHIDURZAMAN/'
+
+export const projects = [
+  {
+    slug: 'supershop', title: 'Supershop', year: '2026', status: 'Ongoing', category: 'Full-stack', featured: true,
+    description: 'Point of sale for retail shops, configured to each business by a setup wizard.',
+    tech: 'TypeScript, React, Vite, Tailwind CSS, Express, Prisma, PostgreSQL, Zod, Docker',
+    role: 'Design and development (personal project)',
+    problem: 'Different kinds of shops sell, stock and bill differently, and sales records have to stay correct after prices or stock change.',
+    solution: 'A setup wizard shapes one application to the business, with optional modules, while the server owns prices, tax and stock rules.',
+    contributions: [
+      'Prices and tax are taken from the server, and a sale is refused if they changed while it was being made.',
+      'Each memo stores its own names, prices and tax. Memos are voided, never deleted.',
+      'Stock changes only through a recorded movement, so history can be audited.',
+      'Packaged the app and database with Docker Compose.',
+    ],
+    features: [
+      'Barcode counter with variants, weighed goods, discounts and split payment',
+      'Inventory, purchases, expenses and cash drawer shifts',
+      'Sales and profit reports with CSV export and printing',
+      'Users, roles and an activity log',
+      'Optional loyalty, batch and expiry, restaurant and multi-branch modules',
+    ],
+    architecture: ['React single-page app', 'Express REST API', 'Prisma ORM', 'PostgreSQL'],
+    images: ['/projects/supershop-1.webp', '/projects/supershop-2.webp', '/projects/supershop-3.webp'],
+    github_url: gh + 'supershop', live_url: '',
+  },
+  {
+    slug: 'retroverse', title: 'RetroVerse', year: '2026', status: 'Ongoing', category: 'Games', featured: true,
+    description: 'A growing collection of browser games that run offline, from classic puzzles to 3D racing.',
+    tech: 'JavaScript, HTML5 Canvas, Three.js',
+    role: 'Design and development (personal project)',
+    problem: 'Learning game programming step by step needs complete, playable examples rather than isolated snippets.',
+    solution: 'Each game is self-contained, introduces a few new techniques and explains them in its own README. The goal is 150 games.',
+    contributions: [
+      'Wrote computer opponents using minimax, alpha-beta pruning and expectimax.',
+      'Built a 2D physics engine, puzzle generators and an AI racing driver.',
+    ],
+    features: ['Runs by opening a file, with no install or build step', 'Keyboard and touch controls', 'Puzzle generators and solvers'],
+    architecture: ['Static HTML page per game', 'Canvas or Three.js rendering', 'Fixed time-step game loop'],
+    images: ['/projects/retroverse-1.webp', '/projects/retroverse-2.webp', '/projects/retroverse-3.webp'],
+    github_url: gh + 'retroverse-all-in1', live_url: 'https://nahidurzaman.github.io/retroverse-all-in1/',
+  },
+  {
+    slug: 'tushu-music', title: 'Tushu Music', year: '2026', status: 'Completed', category: 'Mobile', featured: true,
+    description: 'A small offline music and video player for Android, with no ads, account or internet permission.',
+    tech: 'Java, Android SDK',
+    role: 'Design and development (personal project)',
+    problem: 'Many media players are large, carry ads and ask for network access just to play local files.',
+    solution: 'A plain Java app with no libraries, in an APK of about 125 KB.',
+    contributions: ['Built the music and video players, gestures and notification controls in plain Java.'],
+    features: ['Background playback with notification controls', 'Swipe gestures for volume, brightness and seeking', 'Picture-in-picture and .srt or .vtt subtitles', 'Android 8.0 and newer'],
+    images: ['/projects/tushu-1.webp', '/projects/tushu-2.webp', '/projects/tushu-3.webp'],
+    portrait: true,
+    github_url: gh + 'Tushu-Music', live_url: '',
+  },
+  {
+    slug: 'nitymulya', title: 'NityMulya', year: '2026', status: 'Completed', category: 'AI & Data', featured: true,
+    description: 'Undergraduate thesis: an AI-assisted system that reads citizen complaints about market prices and sorts them automatically.',
+    tech: 'Python, NLP, Machine learning, Flutter, Supabase',
+    role: 'Undergraduate thesis',
+    problem: 'Complaints arrive in Bangla, English and Banglish (Bangla typed in English letters), which makes sorting them by hand slow.',
+    solution: 'The system first identifies the type of text, then classifies the complaint. A mobile app lets citizens submit and track complaints.',
+    contributions: [
+      'Trained and compared Logistic Regression, SVM, Random Forest, Naive Bayes and Decision Tree models, reaching 86% accuracy.',
+      'Built the mobile app for submitting and tracking complaints.',
+      'Presented the work at the Responsible AI Summit, January 2026.',
+    ],
+    architecture: ['Flutter mobile app', 'Supabase backend', 'Text-type detection', 'Complaint classifier'],
+  },
+  {
+    slug: 'goldbach-school', title: 'Goldbach School', year: '2026', status: 'Completed', category: 'Full-stack', featured: false,
+    description: 'Education platform that connects students with courses and tracks their performance.',
+    tech: 'Next.js, Supabase, PostgreSQL',
+    contributions: ['Built the multi-user platform, including course access and performance tracking.'],
+  },
+  {
+    slug: 'ysse-shop', title: 'YSSE-Shop Inventory', year: '2025', status: 'Completed', category: 'Full-stack', featured: false,
+    description: 'Inventory and transaction management system for a youth organisation’s operations.',
+    tech: 'TypeScript, Next.js',
+    role: 'System design and development',
+    github_url: gh + 'YSSE-Shop',
+  },
+  {
+    slug: 'street-food', title: 'Street Food Management', year: '2025', status: 'Completed', category: 'Full-stack', featured: false,
+    description: 'Platform for finding street food vendors, with search, filters and customer feedback.',
+    tech: 'Node.js, SQL',
+  },
+  {
+    slug: 'smart-transit-guard', title: 'Smart Transit Guard', year: '2024', status: 'Completed', category: 'IoT & Robotics', featured: false,
+    description: 'RFID card system for transit fares that connects the hardware to a cloud backend.',
+    tech: 'ESP8266, RFID, Embedded systems',
+  },
+  {
+    slug: 'drive-gallery', title: 'Google Drive Image Gallery', year: '2025', status: 'Experimental', category: 'Web', featured: false,
+    description: 'Responsive, paginated image gallery that reads its pictures from a Google Drive folder.',
+    tech: 'HTML, CSS, JavaScript, Google Drive API',
+    github_url: gh + 'google-drive-image-gallery',
+  },
+  {
+    slug: 'fake-review-detector', title: 'Fake Review Detector', year: '2026', status: 'Experimental', category: 'AI & Data', featured: false,
+    description: 'Machine learning evaluation platform for detecting fake input and bot-driven review manipulation.',
+    tech: 'Python, Machine learning',
+  },
+  {
+    slug: 'food-donation', title: 'Food Donation Platform', year: '2024', status: 'Completed', category: 'Web', featured: false,
+    description: 'Java system connecting food donors with delivery volunteers.',
+    tech: 'Java',
+    github_url: gh + 'Food_donation',
+  },
+  {
+    slug: 'line-follower', title: 'Line Following Robot', year: '2023', status: 'Completed', category: 'IoT & Robotics', featured: false,
+    description: 'Arduino robot with a sensor array and a wireless module.',
+    tech: 'Arduino, C++',
+  },
+]
