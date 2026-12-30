@@ -189,14 +189,16 @@ Rebuild legacy software as modern applications.
 Own software quality assurance for the team: test plans, functional, regression and user acceptance testing, bug tracking and release checks.
 Work on AI integration and computer vision.
 Set up and maintain Ubuntu servers and deploy with Docker, Nginx and GitHub Actions.', 1),
+  ('Support Engineer', 'ACI Logistics Limited', 'Aug 2026 – Sep 2026', '', 2),
   ('Head of IT Department', 'Youth School for Social Entrepreneurs (YSSE)', 'Nov 2024 – Present', 'Build and maintain the organisation website and lead its web projects, including an alumni portal and an idea-sharing board.
 Built internal tools for applications, membership verification and certificate eligibility.
 Automated routine reporting with Google Apps Script and Google Sheets.
-Manage hosting, custom domains and deployments.', 2),
+Manage hosting, custom domains and deployments.
+Earlier roles here: Intern (Nov 2024), Management Trainee (Mar 2025), Junior Associate (Aug 2025), Assistant Head (Dec 2025) and Head of Admin and HR (May – Sep 2026).', 3),
   ('Industrial Trainee, DevOps Engineer', 'Business Automation Ltd.', 'Nov 2025 – Dec 2025', 'Containerised applications with Docker and deployed them to Kubernetes.
 Built CI/CD pipelines in Jenkins, GitHub Actions and GitLab CI.
 Set up GitOps deployments with ArgoCD.
-Monitored Linux servers and diagnosed problems from logs and running services.', 3);
+Monitored Linux servers and diagnosed problems from logs and running services.', 4);
 
 DELETE FROM education;
 INSERT INTO education (degree, institution, period, note, sort_order) VALUES
@@ -207,7 +209,9 @@ INSERT INTO education (degree, institution, period, note, sort_order) VALUES
 DELETE FROM clubs;
 INSERT INTO clubs (role, org, period, sort_order) VALUES
   ('Vice President, Event Management and Photography', 'MIST Computer Club', 'Jul 2025 – May 2026', 1),
-  ('Treasurer and Supervisor', 'MIST Cyber Security Club', 'Jun 2025 – May 2026', 2);
+  ('Treasurer', 'MIST Cyber Security Club', 'Jun 2025 – May 2026', 2),
+  ('Supervisor', 'MIST Cyber Security Club', 'May 2023 – Jun 2025', 3),
+  ('Member', 'MIST Computer Club', 'Apr 2022 – Jul 2025', 4);
 
 -- Rows with an uploaded picture are kept.
 DELETE FROM certifications WHERE coalesce(image_url, '') = '';
@@ -218,11 +222,19 @@ INSERT INTO certifications (title, issuer, date, description, kind, sort_order) 
   ('Thesis presentation, Responsible AI Summit', 'Responsible AI Summit', 'Jan 2026', '', 'achievement', 4),
   ('Electrical and management team member, ARC’23 rover', 'Military Institute of Science and Technology', '2023', '', 'achievement', 5),
   ('Certificate of Appreciation, AUST Rover Challenge', 'AUST Inter University Robotics Carnival', '2022', '', 'achievement', 6),
-  ('Volunteer, Leetcon (HackMeIfYouCan)', 'Leetcon', '2023', '', 'achievement', 7),
-  ('Participant, Independence Day Programming Contest', 'Team MIST_Akatsuki', '2023', '', 'achievement', 8),
-  ('CS302: Software Engineering', 'Saylor Academy', 'Dec 2024', 'Online course', 'certificate', 9),
-  ('Introduction to CIP (Cybersecurity)', 'OPSWAT Academy', 'Dec 2024', 'Online course', 'certificate', 10),
-  ('Hands-on Ethical Hacking and Security Analysis', 'MIST Cyber Security Club and Cyber Bangla', 'Apr 2023', 'Course', 'certificate', 11);
+  ('Case Competition, Lead The Future 2025', 'MIST Innovation Club', 'Mar 2025', '', 'achievement', 7),
+  ('Campus Ambassador', 'Department of Mechatronics and Industrial Engineering, CUET', 'May 2025', '', 'achievement', 8),
+  ('Pathfinder and Campus Ambassador', 'Robotics Club of BRAC University', '', '', 'achievement', 9),
+  ('UIU CSE Fest 2024', 'United International University', '2024', '', 'achievement', 10),
+  ('Soccer Bot segment', 'AUST Robotics Club', 'Mar 2022', '', 'achievement', 11),
+  ('Volunteer, Leetcon (HackMeIfYouCan)', 'Leetcon', '2023', '', 'achievement', 12),
+  ('Participant, Independence Day Programming Contest', 'Team MIST_Akatsuki', '2023', '', 'achievement', 13),
+  ('CS302: Software Engineering', 'Saylor Academy', 'Dec 2024', 'Online course', 'certificate', 14),
+  ('Introduction to CIP (Cybersecurity)', 'OPSWAT Academy', 'Dec 2024', 'Online course, expired Nov 2025', 'certificate', 15),
+  ('Hands-on Ethical Hacking and Security Analysis', 'MIST Cyber Security Club and Cyber Bangla', 'Apr 2023', 'Course', 'certificate', 16),
+  ('AI for Beginners', 'HP LIFE', '', 'Online course', 'certificate', 17),
+  ('Agile Project Management', 'HP LIFE', '', 'Online course', 'certificate', 18),
+  ('Technology in Leadership and Volunteerism', 'LEAD Academy', '', 'Course', 'certificate', 19);
 END $content$;
 
 COMMIT;

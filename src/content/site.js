@@ -57,6 +57,12 @@ export const experience = [
     ],
   },
   {
+    role: 'Support Engineer',
+    company: 'ACI Logistics Limited',
+    period: 'Aug 2026 – Sep 2026',
+    points: [],
+  },
+  {
     role: 'Head of IT Department',
     company: 'Youth School for Social Entrepreneurs (YSSE)',
     period: 'Nov 2024 – Present',
@@ -65,6 +71,7 @@ export const experience = [
       'Built internal tools for applications, membership verification and certificate eligibility.',
       'Automated routine reporting with Google Apps Script and Google Sheets.',
       'Manage hosting, custom domains and deployments.',
+      'Earlier roles here: Intern (Nov 2024), Management Trainee (Mar 2025), Junior Associate (Aug 2025), Assistant Head (Dec 2025) and Head of Admin and HR (May – Sep 2026).',
     ],
   },
   {
@@ -88,8 +95,11 @@ export const education = [
 
 export const certifications = [
   { title: 'CS302: Software Engineering', issuer: 'Saylor Academy', date: 'Dec 2024', description: 'Online course' },
-  { title: 'Introduction to CIP (Cybersecurity)', issuer: 'OPSWAT Academy', date: 'Dec 2024', description: 'Online course' },
+  { title: 'Introduction to CIP (Cybersecurity)', issuer: 'OPSWAT Academy', date: 'Dec 2024', description: 'Online course, expired Nov 2025' },
   { title: 'Hands-on Ethical Hacking and Security Analysis', issuer: 'MIST Cyber Security Club and Cyber Bangla', date: 'Apr 2023', description: 'Course' },
+  { title: 'AI for Beginners', issuer: 'HP LIFE', date: '', description: 'Online course' },
+  { title: 'Agile Project Management', issuer: 'HP LIFE', date: '', description: 'Online course' },
+  { title: 'Technology in Leadership and Volunteerism', issuer: 'LEAD Academy', date: '', description: 'Course' },
 ]
 
 export const achievements = [
@@ -99,11 +109,18 @@ export const achievements = [
   { title: 'Thesis presentation, Responsible AI Summit', issuer: 'Responsible AI Summit', date: 'Jan 2026' },
   { title: 'Electrical and management team member, ARC’23 rover', issuer: 'Military Institute of Science and Technology', date: '2023' },
   { title: 'Certificate of Appreciation, AUST Rover Challenge', issuer: 'AUST Inter University Robotics Carnival', date: '2022' },
+  { title: 'Case Competition, Lead The Future 2025', issuer: 'MIST Innovation Club', date: 'Mar 2025' },
+  { title: 'Campus Ambassador', issuer: 'Department of Mechatronics and Industrial Engineering, CUET', date: 'May 2025' },
+  { title: 'Pathfinder and Campus Ambassador', issuer: 'Robotics Club of BRAC University', date: '' },
+  { title: 'UIU CSE Fest 2024', issuer: 'United International University', date: '2024' },
+  { title: 'Soccer Bot segment', issuer: 'AUST Robotics Club', date: 'Mar 2022' },
   { title: 'Volunteer, Leetcon (HackMeIfYouCan)', issuer: 'Leetcon', date: '2023' },
   { title: 'Participant, Independence Day Programming Contest', issuer: 'Team MIST_Akatsuki', date: '2023' },
 ]
 
 export const clubs = [
   { role: 'Vice President, Event Management and Photography', org: 'MIST Computer Club', period: 'Jul 2025 – May 2026' },
-  { role: 'Treasurer and Supervisor', org: 'MIST Cyber Security Club', period: 'Jun 2025 – May 2026' },
+  { role: 'Treasurer', org: 'MIST Cyber Security Club', period: 'Jun 2025 – May 2026' },
+  { role: 'Supervisor', org: 'MIST Cyber Security Club', period: 'May 2023 – Jun 2025' },
+  { role: 'Member', org: 'MIST Computer Club', period: 'Apr 2022 – Jul 2025' },
 ]
